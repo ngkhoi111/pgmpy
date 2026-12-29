@@ -1,5 +1,8 @@
 from ._base import (
+    BaseCovarianceDataset,
     BaseDataset,
+    BaseSimulatedDataset,
+    BaseTubingenDataset,
     list_datasets,
     load_dataset,
 )

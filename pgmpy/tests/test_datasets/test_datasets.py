@@ -1,6 +1,7 @@
 import pandas as pd
 import pytest
 
+import pgmpy.datasets
 from pgmpy.base import DAG
 from pgmpy.causal_discovery import ExpertKnowledge
 from pgmpy.datasets import list_datasets, load_dataset
@@ -57,6 +58,11 @@ ALL_DATASETS = [
     "wine_quality_white",
     "yacht_hydrodynamics",
 ]
+
+
+def test_all_names_exist():
+    missing = [name for name in pgmpy.datasets.__all__ if not hasattr(pgmpy.datasets, name)]
+    assert missing == []
 
 
 def test_list_datasets():
